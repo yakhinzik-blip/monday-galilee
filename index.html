@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>דוח פרויקטים | הרשות לפיתוח הגליל 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f4f0;
+  --surface:#ffffff;
+  --surface2:#f0efeb;
+  --border:#e2e0d8;
+  --text:#1a1a18;
+  --text-muted:#6b6a65;
+  --text-hint:#9e9d98;
+  --green:#1a7a52;
+  --green-bg:#e6f5ee;
+  --amber:#8a5c00;
+  --amber-bg:#fdf3dc;
+  --red:#9b2b2b;
+  --red-bg:#fdeaea;
+  --blue:#1a4f8a;
+  --blue-bg:#e8f0fb;
+  --gray-bg:#efefec;
+  --radius:10px;
+  --radius-sm:6px;
+}
+body{font-family:'Heebo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6}
+
+/* HEADER */
+.site-header{background:var(--text);color:#fff;padding:28px 40px;display:flex;justify-content:space-between;align-items:center}
+.site-header h1{font-size:18px;font-weight:500;letter-spacing:0.01em}
+.site-header .sub{font-size:13px;color:rgba(255,255,255,0.5);margin-top:2px}
+.badge-year{background:rgba(255,255,255,0.12);padding:4px 12px;border-radius:20px;font-size:13px;font-weight:500}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 80px)}
+
+/* SIDEBAR */
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-left:1px solid var(--border);padding:24px 0;position:sticky;top:0;height:calc(100vh - 80px);overflow-y:auto}
+.sidebar-label{font-size:11px;font-weight:700;letter-spacing:0.08em;color:var(--text-hint);padding:0 20px;margin-bottom:10px;text-transform:uppercase}
+.emp-btn{display:block;width:100%;text-align:right;padding:10px 20px;font-size:14px;font-family:'Heebo',sans-serif;background:none;border:none;cursor:pointer;color:var(--text-muted);transition:all 0.15s;border-right:3px solid transparent}
+.emp-btn:hover{background:var(--surface2);color:var(--text)}
+.emp-btn.active{color:var(--text);font-weight:500;background:var(--surface2);border-right-color:var(--text)}
+.emp-count{float:left;font-size:12px;background:var(--surface2);padding:2px 7px;border-radius:10px;color:var(--text-hint)}
+.emp-btn.active .emp-count{background:var(--border)}
+
+/* MAIN */
+.main{flex:1;padding:32px 40px;max-width:900px}
+
+/* SUMMARY CARDS */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
+.metric-label{font-size:12px;color:var(--text-hint);margin-bottom:4px;font-weight:500}
+.metric-value{font-size:26px;font-weight:300;color:var(--text);letter-spacing:-0.02em}
+.metric-sub{font-size:11px;color:var(--text-hint);margin-top:3px}
+
+/* DOMAIN PILLS */
+.domains{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.domain-pill{font-size:12px;padding:4px 12px;border-radius:20px;background:var(--surface2);border:1px solid var(--border);color:var(--text-muted)}
+
+/* SECTION */
+.section-head{font-size:13px;font-weight:700;letter-spacing:0.06em;color:var(--text-hint);text-transform:uppercase;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+
+/* PROJECT CARD */
+.proj-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:10px;overflow:hidden;transition:border-color 0.15s}
+.proj-card:hover{border-color:#c8c6be}
+.proj-top{padding:16px 18px 12px;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.proj-name{font-size:14px;font-weight:500;flex:1;line-height:1.4}
+.proj-stage{font-size:11px;padding:3px 10px;border-radius:20px;white-space:nowrap;flex-shrink:0;font-weight:500}
+.s-active{background:#e6f5ee;color:#1a7a52}
+.s-done{background:#e8f0fb;color:#1a4f8a}
+.s-pending{background:#fdf3dc;color:#8a5c00}
+.s-early{background:var(--gray-bg);color:#4a4a46}
+.s-none{background:#fdeaea;color:#9b2b2b}
+
+.proj-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text-hint);margin-bottom:10px;padding:0 18px}
+.proj-meta span{display:flex;align-items:center;gap:4px}
+
+.proj-budget{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px 12px}
+.btag{font-size:11px;padding:3px 9px;border-radius:20px;background:var(--blue-bg);color:var(--blue)}
+
+.proj-progress{padding:0 18px 14px}
+.pbar-wrap{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-bottom:6px}
+.pbar-fill{height:100%;background:var(--green);border-radius:2px;transition:width 0.5s}
+.pbar-label{font-size:11px;color:var(--text-hint)}
+
+.proj-statuses{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px 14px}
+.sbadge{font-size:11px;padding:3px 9px;border-radius:20px;font-weight:500}
+.sb-done{background:var(--green-bg);color:var(--green)}
+.sb-wip{background:var(--amber-bg);color:var(--amber)}
+.sb-stuck{background:var(--red-bg);color:var(--red)}
+.sb-todo{background:var(--gray-bg);color:var(--text-muted)}
+
+/* SUBITEMS DETAIL */
+.proj-detail{display:none;border-top:1px solid var(--border);padding:14px 18px;background:var(--surface2)}
+.proj-detail.open{display:block}
+.detail-title{font-size:12px;font-weight:700;letter-spacing:0.05em;color:var(--text-hint);text-transform:uppercase;margin-bottom:10px}
+.subitem-row{display:flex;align-items:flex-start;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px}
+.subitem-row:last-child{border-bottom:none}
+.si-status{width:18px;height:18px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;margin-top:1px}
+.si-done{background:var(--green-bg);color:var(--green)}
+.si-wip{background:var(--amber-bg);color:var(--amber)}
+.si-stuck{background:var(--red-bg);color:var(--red)}
+.si-todo{background:var(--gray-bg);color:var(--text-hint)}
+.si-name{flex:1;color:var(--text)}
+.si-note{font-size:11px;color:var(--text-hint);margin-top:2px}
+.toggle-detail{font-size:12px;color:var(--text-hint);background:none;border:none;cursor:pointer;padding:0 18px 12px;font-family:'Heebo',sans-serif;text-decoration:underline}
+.toggle-detail:hover{color:var(--text)}
+
+/* INSIGHTS */
+.insights{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-top:24px}
+.insights-title{font-size:13px;font-weight:700;letter-spacing:0.06em;color:var(--text-hint);text-transform:uppercase;margin-bottom:14px}
+.insight{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;line-height:1.5}
+.insight:last-child{border-bottom:none}
+.insight-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.insight-text{color:var(--text-muted)}
+.insight-text strong{color:var(--text);font-weight:500}
+
+/* NO SUBITEMS */
+.no-sub{font-size:12px;color:var(--text-hint);padding:0 18px 14px;font-style:italic}
+
+/* EMPTY STATE */
+.empty-name{padding:4px 0 0;font-size:13px;color:var(--text-hint)}
+
+/* PRINT */
+@media print{
+  .sidebar,.toggle-detail{display:none}
+  .main{padding:20px}
+  .proj-detail{display:block!important}
+}
+
+@media(max-width:700px){
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .layout{flex-direction:column}
+  .sidebar{width:100%;height:auto;position:static;border-left:none;border-bottom:1px solid var(--border);padding:16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .sidebar-label{display:none}
+  .emp-btn{width:auto;padding:6px 14px;border-radius:20px;border:1px solid var(--border);border-right:1px solid var(--border)!important;font-size:13px}
+  .emp-btn.active{background:var(--text);color:#fff;border-color:var(--text)}
+  .emp-count{display:none}
+  .main{padding:20px 16px}
+  .site-header{padding:16px 20px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div>
+    <div class="sub">הרשות לפיתוח הגליל</div>
+    <h1>דוח פרויקטים לפי עובד</h1>
+  </div>
+  <span class="badge-year">2026</span>
+</header>
+
+<div class="layout">
+  <nav class="sidebar">
+    <div class="sidebar-label">עובדים</div>
+    <div id="sidebar-btns"></div>
+  </nav>
+  <main class="main" id="main"></main>
+</div>
+
+<script>
+const EMPLOYEES = {
+  "אלה וולניץ": [
+    {name:"קול קורא מושבה אקדמית רפואית- אשכול גליל מזרחי",type:"קול קורא",domain:"התיישבות",budget_total:400000,stage:"שלב 15- בביצוע",due_date:"31/12/2026",priority:"משימה במיקוד",budget_rashut:350000,philanthropy:"החטיבה להתיישבות",philanthropy_budget:50000,subitems:[{name:"הכנת חומר מקצועי וטופס בקשה",status:""},{name:"אישור מנכ\"ל+חשבות",status:""},{name:"הכנת מסמכי מכרז",status:""},{name:"פרסום הקו\"ק",status:""},{name:"מענה לשאלות והפצת הבהרות",status:""},{name:"קליטת הצעות",status:""},{name:"פתיחת תיבת מכרזים",status:""},{name:"בדיקת תנאי סף",status:""},{name:"ניקוד איכות",status:""},{name:"גיבוש המלצה",status:""},{name:"הודעה לזוכה",status:""},{name:"מעקב ביצוע",status:""}]},
+    {name:"קליטת בני המנשה מעלות",type:"מיזם משותף",domain:"התיישבות",budget_total:1000000,stage:"שלב 12- חתימה על הסכם",due_date:"01/05/2028",priority:"משימה במיקוד",budget_rashut:500000,philanthropy:"ישיבת מעלות",philanthropy_budget:500000,subitems:[{name:"תיקון התכנית",status:"Done"},{name:"ייעוץ משפטי על ההסכם",status:"Working on it",notes:"הועבר לביטוח"},{name:"חתימה על הסכם",status:""},{name:"הוצאת הרשאה תקציבית",status:""},{name:"ישיבת הסבר",status:""},{name:"ועדת היגוי להתנעה",status:""},{name:"ועדת היגוי מחצית ראשונה",status:""},{name:"ביקור בפעילות",status:""},{name:"ועדת היגוי מחצית שנייה",status:""}]},
+    {name:"קליטת בני המנשה עכו",type:"מיזם משותף",domain:"התיישבות",budget_total:1400000,stage:"שלב 12- חתימה על הסכם",due_date:"01/05/2029",priority:"משימה במיקוד",budget_rashut:700000,philanthropy:"גרעין אומץ עכו",philanthropy_budget:700000,subitems:[{name:"פרסום המיזם",status:"Done"},{name:"תיקון התכנית",status:"Working on it",notes:"בירור שווי מתנדבים"},{name:"פתיחת ספק",status:""},{name:"העברה לייעוץ משפטי",status:""},{name:"חתימה על הסכם",status:""},{name:"הוצאת הרשאה תקציבית",status:""},{name:"ועדת היגוי להתנעה",status:""},{name:"ועדת היגוי מחצית ראשונה",status:""},{name:"ועדת היגוי מחצית שנייה",status:""}]},
+    {name:"קול קורא הסעות מתנדבים ממכינות",type:"קול קורא",domain:"התיישבות",budget_total:50000,stage:"הסתיים",due_date:"16/04/2026",priority:"משימה במיקוד",budget_rashut:null,philanthropy:"",philanthropy_budget:null,subitems:[{name:"כתיבת קול קורא",status:"Done"},{name:"אישור מנכל",status:"Done"},{name:"אישור ועדת תמיכות",status:"Done"},{name:"מענה לשאלות",status:"Done"},{name:"אישור לבחירת זוכים",status:"Done"},{name:"איסוף צרכי נסיעות",status:"Done"},{name:"הוצאת הזמנות עבודה",status:"Done"},{name:"פרסום הפעילות",status:"Done"},{name:"כתיבת עדכון תקציב",status:"Done"},{name:"פתיחת מיצוי לזוכים",status:"Done"},{name:"סיכום ומסקנות",status:"Working on it"}]},
+    {name:"קיבוץ הייטק",type:"קידום מדיניות",domain:"התיישבות",budget_total:null,stage:"יש לציין שלב ביצוע",due_date:null,priority:"",budget_rashut:null,philanthropy:"קיבוץ הייטק",philanthropy_budget:null,subitems:[]},
+    {name:"קול קורא הכשרה והעשרה באשכולות",type:"קול קורא",domain:"התיישבות",budget_total:250000,stage:"שלב 15- בביצוע",due_date:"01/09/2026",priority:"",budget_rashut:null,philanthropy:"",philanthropy_budget:null,subitems:[{name:"כתיבת קול קורא",status:"Done"},{name:"אישור ועדת תמיכות",status:"Done"},{name:"מענה לשאלות",status:"Done"},{name:"אישור לבחירת זוכים",status:"Done"},{name:"הודעות זכייה",status:"Done"},{name:"הנפקת הרשאות",status:"Done"},{name:"מעקב ביצוע",status:"Done"},{name:"קבלת דוחות ביצוע",status:"Done"},{name:"ביקור בהכשרה",status:"Done"},{name:"השלמת דרישת תשלום",status:""}]},
+    {name:"פרויקט קהילות עולים עם 'הביתה'",type:"מיזם משותף",domain:"התיישבות",budget_total:1100000,stage:"שלב 7- במיזם משותף- בדיקת התנגדות",due_date:null,priority:"משימה במיקוד",budget_rashut:null,philanthropy:"הביתה",philanthropy_budget:null,subitems:[{name:"פרסום הכוונה",status:"Done"},{name:"הכנת טיוטת הסכם",status:"Done"},{name:"פתיחת ספק",status:""},{name:"העברה לייעוץ משפטי",status:"Working on it",notes:"בירור ביטוח אחריות מקצועית"},{name:"חתימה על הסכם",status:""},{name:"הוצאת הרשאה",status:""},{name:"קיום ועדת היגוי",status:""}]},
+    {name:"ATID גליל",type:"הקצאה ישירה לרשות",domain:"התיישבות",budget_total:3000000,stage:"שלב 5- ועדת מכרזים",due_date:"31/12/2026",priority:"משימה במיקוד",budget_rashut:null,philanthropy:"ההסתדרות הציונית העולמית",philanthropy_budget:null,subitems:[{name:"הכנת המכרז",status:"Done"},{name:"אישור ועדת מכרזים",status:"Done"},{name:"אישור מכרז לפרסום",status:"Done"},{name:"בדיקת נספח ביטוחים",status:"Done"},{name:"פרסום מכרז לפרויקטור",status:""},{name:"פתיחת תיבה ובחירת זוכה",status:""},{name:"אישור קבוצות עקרוני",status:""},{name:"קבלת צרכי הקבוצה",status:""},{name:"כתיבת תכנית משלחת",status:""},{name:"ביצוע משלחת",status:""},{name:"קבלת סיכומי משלחת",status:""}]},
+    {name:"רכזי צמיחה דמוגרפית",type:"מיזם משותף",domain:"התיישבות",budget_total:null,stage:"יש לציין שלב ביצוע",due_date:"31/12/2026",priority:"משימה במיקוד",budget_rashut:null,philanthropy:"קרן קהילות",philanthropy_budget:null,subitems:[{name:"קביעת קריטריונים",status:"Done"},{name:"פרסום דרושים",status:"Done"},{name:"תיאום תנאי העסקה",status:""},{name:"ראיונות למועמדים",status:"Done"},{name:"החלטה על רכזים נבחרים",status:"Done"},{name:"פרסום מחדש לכרמיאל",status:""},{name:"התחלת העסקת רכזים",status:""},{name:"הגשת תכניות עבודה",status:""},{name:"אישור תכניות",status:""},{name:"הערכת מחצית",status:""}]},
+    {name:"פרויקט התנדבות עם חיבורים בחקלאות",type:"מיזם משותף",domain:"התיישבות",budget_total:800000,stage:"שלב 6- במיזם משותף -פרסום מודעה-",due_date:"31/03/2027",priority:"משימה במיקוד",budget_rashut:392000,philanthropy:"חיבורים בחקלאות",philanthropy_budget:408000,subitems:[{name:"העברה לייעוץ משפטי",status:"Done"},{name:"בירור תקציב המיזם",status:"Done"},{name:"חתימת הסכם",status:"",notes:"ההסכם נשלח לעמותה לחתימה"},{name:"הוצאת הרשאה תקציבית",status:""},{name:"פגישת התנעה",status:""},{name:"הכרות מחזור ראשון",status:""},{name:"ועדת היגוי רבעון 2",status:""},{name:"הכרות מחזור שני",status:""},{name:"סיכום המיזם",status:""}]},
+    {name:"קול קורא שיפוץ מבני חוסן",type:"קול קורא",domain:"התיישבות, אסטרטגיה",budget_total:10000000,stage:"שלב 8 -פתיחת תיבת מכרזים",due_date:"31/12/2026",priority:"משימה במיקוד",budget_rashut:2500000,philanthropy:"הקרן לידידות",philanthropy_budget:5000000,subitems:[{name:"כתיבת קול קורא",status:"Done"},{name:"אישור מנכל",status:"Done"},{name:"אישור ועדת תמיכות",status:"Done"},{name:"מענה לשאלות",status:"Done"},{name:"בדיקת הגשות ראשונה",status:"Done"},{name:"אישור ועדת תמיכות לזוכים",status:"Working on it",notes:"התקיימה פגישה עם הקרן לידידות"},{name:"הודעות זכייה",status:""},{name:"הוצאת מכרז לחברה מנהלת",status:"Working on it",notes:"לא עבר בדיקת חשב"},{name:"בחירת חברה מנהלת",status:""},{name:"אישור תכניות",status:""},{name:"ביצוע שיפוץ",status:""},{name:"טקסי חניכה",status:""}]},
+    {name:"פרויקט קליטת משפחות 'קרן קהילות'",type:"מיזם משותף",domain:"התיישבות",budget_total:1400000,stage:"שלב 15- בביצוע",due_date:"31/12/2026",priority:"משימה במיקוד",budget_rashut:686000,philanthropy:"הקרן להתחדשות קהילות",philanthropy_budget:714000,subitems:[{name:"פגישת התנעה",status:"Done"},{name:"השתתפות באירועי חשיפה",status:"Working on it"},{name:"דו\"ח מצב קליטה",status:""},{name:"ועדת היגוי רבעון 2",status:""},{name:"ועדת היגוי רבעון 3",status:""},{name:"סיכום מיזם",status:""}]},
+    {name:"פרויקט עולים 'קליטת קהילות ישראלה'",type:"מיזם משותף",domain:"התיישבות",budget_total:1000000,stage:"שלב 6- במיזם משותף -פרסום מודעה-",due_date:"31/03/2027",priority:"משימה במיקוד",budget_rashut:490000,philanthropy:"עמותת קליטת קהילות ישראלה",philanthropy_budget:510000,subitems:[{name:"ועדת היגוי לבחירת רשויות",status:"Done"},{name:"חתימת הסכם",status:"Done"},{name:"הוצאת הרשאה",status:"Done"},{name:"פגישות עם רשויות קולטות",status:""},{name:"ביקור בסיור",status:""},{name:"ועדות היגוי (4 רבעונים)",status:""}]},
+    {name:"פרויקט עולים 'לך לך'",type:"מיזם משותף",domain:"התיישבות",budget_total:500000,stage:"שלב 14- הזמנת עבודה והרשאות",due_date:"22/01/2027",priority:"משימה במיקוד",budget_rashut:245000,philanthropy:"עמותת לך לך",philanthropy_budget:255000,subitems:[{name:"תיאום פגישת התנעה",status:"Done",notes:"ממתין לתשובה לפברואר"},{name:"תיאום עם מחלקת קליטה נהריה",status:"Working on it"},{name:"ביקור בסיור מתעניינים",status:"Working on it",notes:"נשלחו תמונות מירידים בצרפת"},{name:"ועדת היגוי רבעון 1",status:""},{name:"חתימה על הסכם הרחבה",status:"Working on it",notes:"אצל אייל ויועמש משרד החקלאות"},{name:"קיום ועדת היגוי",status:"Working on it",notes:"בתיאום אצל עופרה"},{name:"פרויקטור בית נטופה",status:"Done"}]},
+    {name:"חיזוק חוסן קהילתי - ארצינו",type:"מיזם משותף",domain:"התיישבות",budget_total:800000,stage:"שלב 1- בתהליך מקצועי",due_date:null,priority:"",budget_rashut:400000,philanthropy:"",philanthropy_budget:400000,subitems:[]}
+  ],
+  "ענבל בן אלי": [
+    {name:"מחקרים מכון שמיר",type:"מיזם משותף",domain:"אסטרטגיה",budget_total:2000000,stage:"שלב 15- בביצוע",due_date:"03/04/2027",priority:"משימה במיקוד",budget_rashut:980000,philanthropy:"מכון שמיר / רשות התכנון",philanthropy_budget:1020000,subitems:[{name:"קיום ועדת היגוי",status:""},{name:"דרישת תשלום ראשונה",status:"",notes:"הוגשה"},{name:"סיום חוזה מכון שמיר",status:""}]},
+    {name:"חסמים תיכנוניים",type:"קול קורא",domain:"אסטרטגיה",budget_total:1500000,stage:"שלב 1- בתהליך מקצועי",due_date:"18/01/2027",priority:"משימה במיקוד",budget_rashut:1500000,philanthropy:"",philanthropy_budget:null,subitems:[{name:"הכנת חומר מקצועי",status:"Done"},{name:"אישור מנכ\"ל+חשבות",status:"Done"},{name:"הכנת מסמכי מכרז",status:"Done"},{name:"פרסום הקו\"ק",status:"Done"},{name:"מענה לשאלות",status:"Done"},{name:"קליטת הצעות",status:""},{name:"פתיחת תיבת מכרזים",status:""},{name:"בדיקת תנאי סף",status:""},{name:"ניקוד איכות",status:""},{name:"גיבוש המלצה",status:""},{name:"הודעה לזוכה",status:""},{name:"מעקב ביצוע",status:""}]},
+    {name:"מיפוי ואבחון רשויות",type:"קול קורא",domain:"אסטרטגיה",budget_total:3000000,stage:"שלב 1- בתהליך מקצועי",due_date:"01/01/2028",priority:"משימה במיקוד",budget_rashut:3000000,philanthropy:"",philanthropy_budget:null,subitems:[{name:"הכנת חומר מקצועי",status:"Done"},{name:"אישור מנכ\"ל+חשבות",status:"Done"},{name:"הכנת מסמכי מכרז",status:"Done"},{name:"פרסום הקו\"ק",status:"Done"},{name:"מענה לשאלות",status:"Done",notes:"עלה לאתר הרשות"},{name:"קליטת הצעות",status:""},{name:"פתיחת תיבה",status:""},{name:"בדיקת תנאי סף",status:""},{name:"ניקוד איכות",status:""},{name:"גיבוש המלצה",status:""},{name:"הודעה לזוכה",status:""},{name:"סיום חוזה KPMG",status:"Done",notes:"4 אופציות"}]},
+    {name:"תרבות בחירום גליל",type:"מיזם משותף",domain:"תיירות ותרבות",budget_total:null,stage:"שלב 15- בביצוע",due_date:"31/03/2026",priority:"",budget_rashut:251000,philanthropy:"קו תרבות",philanthropy_budget:251000,subitems:[{name:"כתיבת פרוטוקול",status:""},{name:"אישור מנכל",status:""},{name:"אישור ועדת מכרזים",status:""},{name:"חתימה על הסכם",status:""}]},
+    {name:"רפואת חירום",type:"טרם נבחר",domain:"",budget_total:2000000,stage:"שלב 1- בתהליך מקצועי",due_date:"31/12/2028",priority:"בינונית",budget_rashut:2000000,philanthropy:"",philanthropy_budget:null,subitems:[]}
+  ],
+  "יואב": [
+    {name:"עמלי - הכשרות להשמה - איטוורקס",type:"מיזם משותף",domain:"תעסוקה והכשרה",budget_total:963000,stage:"שלב 15- בביצוע",due_date:"16/02/2027",priority:"משימה במיקוד",budget_rashut:471870,philanthropy:"itworks",philanthropy_budget:491130,subitems:[{name:"קורס QA קוואליטסט",status:"Done",notes:"שנת 2025"},{name:"קורס אבטחת מידע",status:"Working on it",notes:"כנראה מאי"},{name:"קורס QA מחזור 2",status:"Working on it",notes:"כנראה מאי"}]},
+    {name:"סטודנטים לתל-חי",type:"מיזם משותף",domain:"תעסוקה והכשרה",budget_total:4260000,stage:"שלב 1- בתהליך מקצועי",due_date:"15/09/2028",priority:"משימה במיקוד",budget_rashut:2130000,philanthropy:"NVIDIA, BMC, CopyLeaks",philanthropy_budget:2130000,subitems:[]},
+    {name:"חמלה",type:"מיזם משותף",domain:"משלימים וממשיכים",budget_total:2040816,stage:"שלב 8 -פתיחת תיבת מכרזים",due_date:"30/06/2026",priority:"משימה במיקוד",budget_rashut:1000000,philanthropy:"עמותת חמלה",philanthropy_budget:1040816,subitems:[{name:"תשלום ראשון",status:"Done"},{name:"תשלום שני",status:"Working on it"},{name:"הארכה ראשונה",status:""},{name:"הארכה שנייה",status:""},{name:"הארכה שלישית",status:""},{name:"הארכה רביעית",status:""}]},
+    {name:"נוף הרים",type:"מיזם משותף",domain:"משלימים וממשיכים",budget_total:1020408,stage:"שלב 8 -פתיחת תיבת מכרזים",due_date:"23/04/2027",priority:"משימה במיקוד",budget_rashut:500000,philanthropy:"עמותת נוף הרים",philanthropy_budget:520408,subitems:[{name:"כתיבת פרוטוקול",status:""},{name:"אישור מנכל",status:""},{name:"אישור ועדת מכרזים",status:""},{name:"חתימה על הסכם",status:""}]},
+    {name:"מכינת אילנות",type:"קול קורא",domain:"תעסוקה והכשרה",budget_total:600000,stage:"שלב 1- בתהליך מקצועי",due_date:"01/06/2027",priority:"משימה במיקוד",budget_rashut:600000,philanthropy:"",philanthropy_budget:null,subitems:[{name:"הכנת חומר מקצועי",status:"Done"},{name:"אישור מנכ\"ל+חשבות",status:"Done"},{name:"הכנת מסמכי מכרז",status:"Done"},{name:"פרסום הקו\"ק",status:"Done"},{name:"מענה לשאלות",status:"Done"},{name:"קליטת הצעות",status:"Done"},{name:"פתיחת תיבה",status:"Done"},{name:"בדיקת תנאי סף",status:"Done"},{name:"ניקוד איכות",status:"Done"},{name:"גיבוש המלצה",status:"Done"},{name:"הודעה לזוכה",status:"Done"},{name:"הודעה למפסידים",status:"Done"},{name:"מעקב ביצוע",status:"Working on it"},{name:"תשלום ראשון",status:"Stuck"},{name:"חוזה מנהל פרויקט",status:"Working on it"},{name:"יח\"צ",status:"Working on it"}]},
+    {name:"גיוס משאבים בתי חולים",type:"קול קורא",domain:"משלימים וממשיכים",budget_total:891500,stage:"שלב 8 -פתיחת תיבת מכרזים",due_date:"23/06/2026",priority:"משימה במיקוד",budget_rashut:891500,philanthropy:"",philanthropy_budget:null,subitems:[]},
+    {name:"שולחנות עגולים - איזורי תעשייה",type:"טרם נבחר",domain:"אסטרטגיה, תעסוקה",budget_total:0,stage:"שלב 1- בתהליך מקצועי",due_date:null,priority:"משימה במיקוד",budget_rashut:175000,philanthropy:"מכללת ארז",philanthropy_budget:175000,subitems:[]},
+    {name:"מכללת ארז - הכשרת מנהלים",type:"מיזם משותף",domain:"תעסוקה והכשרה",budget_total:350000,stage:"שלב 7- במיזם משותף- בדיקת התנגדות",due_date:null,priority:"משימה במיקוד",budget_rashut:null,philanthropy:"",philanthropy_budget:null,subitems:[]}
+  ],
+  "שירה רוכברג": [
+    {name:"יריד תיירות IMTM 26",type:"קול קורא",domain:"תיירות ותרבות",budget_total:200000,stage:"הסתיים",due_date:null,priority:"",budget_rashut:200000,philanthropy:"",philanthropy_budget:null,subitems:[]},
+    {name:"מאיצים בתיירות",type:"מיזם משותף",domain:"תיירות ותרבות",budget_total:null,stage:"שלב 15- בביצוע",due_date:"30/06/2026",priority:"",budget_rashut:320000,philanthropy:"שותף חיצוני",philanthropy_budget:null,subitems:[]},
+    {name:"באים לשבט",type:"הקצאה ישירה לרשות",domain:"תיירות ותרבות",budget_total:630340,stage:"שלב 15- בביצוע",due_date:"31/12/2026",priority:"",budget_rashut:630340,philanthropy:"",philanthropy_budget:null,subitems:[]},
+    {name:"סיורים",type:"קול קורא",domain:"תיירות ותרבות",budget_total:null,stage:"שלב 1- בתהליך מקצועי",due_date:"31/12/2026",priority:"",budget_rashut:50532,philanthropy:"",philanthropy_budget:null,subitems:[]},
+    {name:"פסטיבל הזית",type:"טרם נבחר",domain:"תיירות ותרבות",budget_total:null,stage:"שלב 1- בתהליך מקצועי",due_date:"30/11/2026",priority:"",budget_rashut:800000,philanthropy:"ענף הזית + אשכולות",philanthropy_budget:null,subitems:[]},
+    {name:"תיירות נכנסת",type:"הקצאה ישירה לרשות",domain:"תיירות ותרבות",budget_total:null,stage:"שלב 1- בתהליך מקצועי",due_date:"31/12/2026",priority:"",budget_rashut:1500000,philanthropy:"",philanthropy_budget:null,subitems:[]},
+    {name:"חשיפה לעסקי תיירות B2B",type:"טרם נבחר",domain:"תיירות ותרבות",budget_total:null,stage:"שלב 1- בתהליך מקצועי",due_date:"30/11/2026",priority:"",budget_rashut:450000,philanthropy:"",philanthropy_budget:null,subitems:[]},
+    {name:"קול קורא פסטיבלים",type:"קול קורא",domain:"תיירות ותרבות",budget_total:null,stage:"שלב 1- בתהליך מקצועי",due_date:"31/12/2026",priority:"",budget_rashut:170000,philanthropy:"",philanthropy_budget:null,subitems:[]},
+    {name:"מנהלת לקראת ה-DMO",type:"קידום מדיניות",domain:"תיירות ותרבות",budget_total:null,stage:"שלב 1- בתהליך מקצועי",due_date:"31/12/2026",priority:"",budget_rashut:50000,philanthropy:"",philanthropy_budget:null,subitems:[]},
+    {name:"תרבות בחירום גליל",type:"מיזם משותף",domain:"תיירות ותרבות",budget_total:null,stage:"שלב 15- בביצוע",due_date:"31/03/2026",priority:"",budget_rashut:251000,philanthropy:"קו תרבות",philanthropy_budget:251000,subitems:[]}
+  ]
+};
+
+function fmt(n){if(!n&&n!==0)return'—';return'₪'+n.toLocaleString('he-IL')}
+
+function stageClass(s){
+  if(!s||s==='יש לציין שלב ביצוע')return's-none';
+  if(s==='הסתיים')return's-done';
+  if(s.includes('15')||s.includes('14'))return's-active';
+  if(s.includes('1-')||s.includes('מקצועי'))return's-early';
+  return's-pending';
+}
+
+function calcStats(projs){
+  let total=projs.length,active=0,done=0,noStage=0,totalBudget=0,doneI=0,wipI=0,stuckI=0,totalI=0;
+  projs.forEach(p=>{
+    if(p.stage==='הסתיים')done++;
+    else if(p.stage==='יש לציין שלב ביצוע')noStage++;
+    else active++;
+    if(p.budget_total)totalBudget+=p.budget_total;
+    p.subitems.forEach(s=>{totalI++;if(s.status==='Done')doneI++;else if(s.status==='Working on it')wipI++;else if(s.status==='Stuck')stuckI++;});
+  });
+  return{total,active,done,noStage,totalBudget,doneI,wipI,stuckI,totalI};
+}
+
+function genInsights(projs,stats){
+  const ins=[];
+  const noStagePrjs=projs.filter(p=>p.stage==='יש לציין שלב ביצוע');
+  const focusPrjs=projs.filter(p=>p.priority==='משימה במיקוד');
+  const stuckPrjs=projs.filter(p=>p.subitems.some(s=>s.status==='Stuck'));
+  const highBudget=projs.filter(p=>p.budget_total>=3000000);
+  const withNotes=projs.flatMap(p=>p.subitems.filter(s=>s.status==='Working on it'&&s.notes));
+  if(stats.doneI>0)ins.push({icon:'✅',type:'keep',text:`<strong>${stats.doneI} תת-משימות הושלמו</strong> מתוך ${stats.totalI} — קצב ביצוע ראוי לשימור.`});
+  if(focusPrjs.length>0)ins.push({icon:'🎯',type:'keep',text:`<strong>${focusPrjs.length} פרויקטים</strong> מוגדרים כ'משימה במיקוד' — עדיפות גבוהה שנשמרת.`});
+  if(highBudget.length>0)ins.push({icon:'💰',type:'keep',text:`<strong>${highBudget.length} פרויקטים</strong> עם תקציב מעל 3M ₪ — ניהול תקציבי נרחב.`});
+  if(stuckPrjs.length>0)ins.push({icon:'🚨',type:'improve',text:`<strong>Stuck</strong> בפרויקט "${stuckPrjs[0].name.substring(0,25)}..." — דורש טיפול מיידי.`});
+  if(noStagePrjs.length>0)ins.push({icon:'⚠️',type:'improve',text:`<strong>${noStagePrjs.length} פרויקטים</strong> ללא שלב ביצוע — יש לעדכן במאנדיי.`});
+  if(stats.wipI>0)ins.push({icon:'⏳',type:'improve',text:`<strong>${stats.wipI} תת-משימות</strong> ב"Working on it" — כדאי לוודא שיש תאריכים ואחריות ברורה.`});
+  if(withNotes.length>0)ins.push({icon:'📝',type:'improve',text:`<strong>${withNotes.length} משימות פעילות</strong> עם הערות — לוודא שמשתקפות בפגישות שוטפות.`});
+  return ins;
+}
+
+function renderEmployee(emp){
+  const projs=EMPLOYEES[emp];
+  const stats=calcStats(projs);
+  const ins=genInsights(projs,stats);
+  const domains=[...new Set(projs.flatMap(p=>p.domain?p.domain.split(',').map(d=>d.trim()):[]).filter(Boolean))];
+  const budgetM=stats.totalBudget>0?(Math.round(stats.totalBudget/100000)/10)+'M':'—';
+
+  let html=`
+  <div class="metrics">
+    <div class="metric"><div class="metric-label">פרויקטים</div><div class="metric-value">${stats.total}</div><div class="metric-sub">${stats.active} פעילים · ${stats.done} הסתיימו${stats.noStage?' · '+stats.noStage+' ללא שלב':''}</div></div>
+    <div class="metric"><div class="metric-label">תקציב כולל</div><div class="metric-value" style="font-size:${stats.totalBudget>0?'22px':'26px'}">${stats.totalBudget>0?'₪'+budgetM:'—'}</div><div class="metric-sub">לפרויקטים עם נתון</div></div>
+    <div class="metric"><div class="metric-label">משימות שהושלמו</div><div class="metric-value">${stats.doneI}</div><div class="metric-sub">מתוך ${stats.totalI} תת-משימות</div></div>
+    <div class="metric"><div class="metric-label">בתהליך / תקוע</div><div class="metric-value">${stats.wipI}</div><div class="metric-sub">${stats.stuckI>0?stats.stuckI+' Stuck 🚨':'ללא Stuck ✓'}</div></div>
+  </div>`;
+
+  if(domains.length){html+=`<div class="domains">`;domains.forEach(d=>{html+=`<span class="domain-pill">${d}</span>`;});html+=`</div>`;}
+
+  html+=`<div class="section-head">פרויקטים (${projs.length})</div>`;
+
+  projs.forEach((p,idx)=>{
+    const done=p.subitems.filter(s=>s.status==='Done').length;
+    const wip=p.subitems.filter(s=>s.status==='Working on it').length;
+    const stuck=p.subitems.filter(s=>s.status==='Stuck').length;
+    const todo=p.subitems.filter(s=>!s.status).length;
+    const pct=p.subitems.length>0?Math.round(done/p.subitems.length*100):null;
+
+    html+=`<div class="proj-card">
+      <div class="proj-top" onclick="toggleDetail('d${idx}')">
+        <span class="proj-name">${p.name}</span>
+        <span class="proj-stage ${stageClass(p.stage)}">${p.stage||'לא צוין'}</span>
+      </div>
+      <div class="proj-meta">
+        <span>📋 ${p.type||'—'}</span>
+        ${p.due_date?`<span>📅 ${p.due_date}</span>`:''}
+        ${p.priority?`<span>⭐ ${p.priority}</span>`:''}
+      </div>`;
+
+    if(p.budget_total||p.budget_rashut||p.philanthropy_budget){
+      html+=`<div class="proj-budget">`;
+      if(p.budget_total)html+=`<span class="btag">סה"כ: ${fmt(p.budget_total)}</span>`;
+      if(p.budget_rashut)html+=`<span class="btag">הרשות: ${fmt(p.budget_rashut)}</span>`;
+      if(p.philanthropy&&p.philanthropy_budget)html+=`<span class="btag">${p.philanthropy}: ${fmt(p.philanthropy_budget)}</span>`;
+      html+=`</div>`;
+    }
+
+    if(p.subitems.length>0){
+      html+=`<div class="proj-progress"><div class="pbar-wrap"><div class="pbar-fill" style="width:${pct}%"></div></div><div class="pbar-label">${pct}% הושלם (${done} מתוך ${p.subitems.length} תת-משימות)</div></div>`;
+      html+=`<div class="proj-statuses">`;
+      if(done)html+=`<span class="sbadge sb-done">✓ ${done} Done</span>`;
+      if(wip)html+=`<span class="sbadge sb-wip">⏳ ${wip} בתהליך</span>`;
+      if(stuck)html+=`<span class="sbadge sb-stuck">🚨 ${stuck} Stuck</span>`;
+      if(todo)html+=`<span class="sbadge sb-todo">○ ${todo} ממתין</span>`;
+      html+=`</div>`;
+      html+=`<button class="toggle-detail" onclick="toggleDetail('d${idx}')">פרט תת-משימות ▾</button>`;
+      html+=`<div class="proj-detail" id="d${idx}"><div class="detail-title">תת-משימות</div>`;
+      p.subitems.forEach(s=>{
+        let sc='si-todo',si='○';
+        if(s.status==='Done'){sc='si-done';si='✓';}
+        else if(s.status==='Working on it'){sc='si-wip';si='⏳';}
+        else if(s.status==='Stuck'){sc='si-stuck';si='!';}
+        html+=`<div class="subitem-row"><div class="si-status ${sc}">${si}</div><div><div class="si-name">${s.name}</div>${s.notes?`<div class="si-note">${s.notes}</div>`:''}</div></div>`;
+      });
+      html+=`</div>`;
+    } else {
+      html+=`<div class="no-sub">אין תת-משימות מוגדרות</div>`;
+    }
+    html+=`</div>`;
+  });
+
+  if(ins.length){
+    html+=`<div class="insights"><div class="insights-title">נקודות לשימור ולשיפור</div>`;
+    ins.forEach(i=>{html+=`<div class="insight"><span class="insight-icon">${i.icon}</span><span class="insight-text">${i.text}</span></div>`;});
+    html+=`</div>`;
+  }
+
+  document.getElementById('main').innerHTML=html;
+}
+
+function toggleDetail(id){
+  const el=document.getElementById(id);
+  if(el)el.classList.toggle('open');
+}
+
+function init(){
+  const btns=document.getElementById('sidebar-btns');
+  const emps=Object.keys(EMPLOYEES);
+  emps.forEach((emp,i)=>{
+    const b=document.createElement('button');
+    b.className='emp-btn'+(i===0?' active':'');
+    b.innerHTML=emp+`<span class="emp-count">${EMPLOYEES[emp].length}</span>`;
+    b.onclick=()=>{
+      document.querySelectorAll('.emp-btn').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      renderEmployee(emp);
+    };
+    btns.appendChild(b);
+  });
+  renderEmployee(emps[0]);
+}
+
+init();
+</script>
+</body>
+</html>
